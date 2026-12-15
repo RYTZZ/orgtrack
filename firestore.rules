@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /members/{memberId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 3
+        && request.resource.data.studentId is string
+        && request.resource.data.email is string
+        && request.resource.data.committee in ['Executive', 'Technical', 'Events', 'Creatives'];
+      allow delete: if true;
+    }
+
+    match /events/{eventId} {
+      allow read, write: if true;
+    }
+
+    match /announcements/{announcementId} {
+      allow read, write: if true;
+    }
+  }
+}
